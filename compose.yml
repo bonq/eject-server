@@ -1,0 +1,20 @@
+# Eject server. Start it with `docker compose up -d`, then open
+# http://<this machine>:8484 to connect Radarr and Sonarr.
+services:
+  eject:
+    image: ghcr.io/bonq/eject-server:latest
+    container_name: eject-server
+    restart: unless-stopped
+    # The host's network lets iPhones, iPads and Apple TVs find the server by
+    # themselves, and Radarr and Sonarr are at localhost.
+    network_mode: host
+    # The user that may read your media. Find yours with `id`.
+    user: "1000:1000"
+    volumes:
+      - eject-data:/data
+      # Your movies and TV shows, read-only. Mount the folder that holds both,
+      # such as /mnt/user/media on Unraid or /volume1/media on Synology.
+      - /path/to/media:/media:ro
+
+volumes:
+  eject-data:
