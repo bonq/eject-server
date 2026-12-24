@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <CommunityApplications>
-  <Profile>Eject is a video player for iPhone, iPad and Apple TV. This is the server that brings your Radarr and Sonarr library to it.</Profile>
+  <Profile>Eject is a video player for iPhone, iPad and Apple TV. This is the server that brings your movies and TV shows to it, from plain folders or from Radarr and Sonarr.</Profile>
   <Icon>https://raw.githubusercontent.com/bonq/eject-server/main/nas/icon.png</Icon>
   <WebPage>https://github.com/bonq/eject-server</WebPage>
 </CommunityApplications>

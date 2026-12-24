@@ -1,7 +1,6 @@
 # Eject server on TrueNAS
 
-You need Radarr or Sonarr, and TrueNAS 24.10 or later with a pool chosen for
-Apps. The names below are from TrueNAS 25.10.
+You need TrueNAS 24.10 or later with a pool chosen for Apps. The names below are from TrueNAS 25.10.
 
 1. In **Datasets**, select the dataset where you keep app data and click **Add
    Dataset**. Name it `eject-server`, choose the **Apps** preset, and save.
@@ -33,8 +32,9 @@ Apps. The names below are from TrueNAS 25.10.
 
 4. Click **Save** and wait until the app is running.
 5. Open `http://<your NAS>:8484` in a browser at home, using the NAS's IP
-   address. Enter the addresses and API keys of Radarr and Sonarr. The keys are
-   in each app under Settings, General. If you installed them from the TrueNAS
+   address. Add your movie and TV folders there
+   ([how to name the files](../README.md#folders)), or enter the addresses and
+   API keys of Radarr and Sonarr. The keys are in each app under Settings, General. If you installed them from the TrueNAS
    catalog and kept its ports, the addresses are `http://localhost:30025` for
    Radarr and `http://localhost:30113` for Sonarr.
 6. Open Eject on an iPhone, iPad or Apple TV on the same network. It finds the

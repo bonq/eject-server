@@ -1,5 +1,5 @@
 # Eject server. Start it with `docker compose up -d`, then open
-# http://<this machine>:8484 to connect Radarr and Sonarr.
+# http://<this machine>:8484 to add your folders, or connect Radarr and Sonarr.
 services:
   eject:
     image: ghcr.io/bonq/eject-server:latest

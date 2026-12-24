@@ -1,6 +1,6 @@
 # Eject server on Unraid
 
-You need Radarr or Sonarr, and Unraid's Docker service turned on.
+You need Unraid's Docker service turned on.
 
 1. Open the terminal in Unraid's web page and paste this, which adds the Eject
    template:
@@ -17,8 +17,10 @@ You need Radarr or Sonarr, and Unraid's Docker service turned on.
    here, then use **Add another Path, Port, Variable, Label or Device** to add a
    path with the container path `/tv` and access mode Read Only.
 4. Click **Apply**.
-5. Click the Eject icon on the Docker page, choose **WebUI**, and paste the API
-   keys of Radarr and Sonarr. They're in each app under Settings, General.
+5. Click the Eject icon on the Docker page, choose **WebUI**, and add your
+   movie and TV folders ([how to name the files](../README.md#folders)). Or paste
+   the API keys of Radarr and Sonarr, which are in each app under Settings,
+   General.
 6. Open Eject on an iPhone, iPad or Apple TV on the same network. It finds the
    server by itself.
 
