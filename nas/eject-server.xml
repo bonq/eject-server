@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>eject-server</Name>
+  <Repository>ghcr.io/bonq/eject-server:latest</Repository>
+  <Registry>https://ghcr.io/bonq/eject-server</Registry>
+  <Network>host</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/bonq/eject-server</Support>
+  <Project>https://github.com/bonq/eject-server</Project>
+  <ReadMe>https://github.com/bonq/eject-server/blob/main/nas/unraid.md</ReadMe>
+  <Overview>Serves your Radarr and Sonarr library to the Eject app on iPhone, iPad and Apple TV, with artwork, Up Next, and your place in every episode on every device. It hands the original files to the app and never transcodes. Needs Radarr or Sonarr. After installing, open the WebUI and paste their API keys. The apps then find the server by themselves.</Overview>
+  <Category>MediaServer:Video</Category>
+  <WebUI>http://[IP]:[PORT:8484]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/bonq/eject-server/main/nas/icon.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <Requires>Radarr or Sonarr, already set up.</Requires>
+  <Config Name="Media" Target="/media" Default="" Mode="ro" Description="The folder that holds your movies and TV shows, such as /mnt/user/data/media. The server only reads it. If they are in separate shares, choose the movies here and add another path with the container path /tv." Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="App data" Target="/data" Default="/mnt/user/appdata/eject-server" Mode="rw" Description="Where the server keeps its settings, artwork and watch history." Type="Path" Display="advanced" Required="true" Mask="false"></Config>
+  <Config Name="Home network" Target="HOME_NETWORK" Default="" Mode="" Description="Devices on this network connect without a code. Leave it empty to use the network that Unraid is on, or enter one such as 192.168.1.0/24. Enter off to ask every device for a code." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

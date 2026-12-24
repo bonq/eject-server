@@ -9,8 +9,11 @@ The server never transcodes. It hands the original files to the app.
 
 ## Install
 
-You need Docker on a machine that can read your media: a Raspberry Pi, a
-Synology or Unraid box, or any Linux computer.
+On a NAS, follow its own guide: [Unraid](nas/unraid.md),
+[Synology](nas/synology.md) or [TrueNAS](nas/truenas.md).
+
+Anywhere else you need Docker on a machine that can read your media, such as a
+Raspberry Pi or any Linux computer.
 
 1. Save this as `compose.yml`, and change `/path/to/media` to the folder that
    holds your movies and TV shows:
@@ -80,3 +83,8 @@ server:
 
 `docker compose pull && docker compose up -d`. Watch history and devices are
 kept in the `eject-data` volume.
+
+## License
+
+The guides, template and icon in this repository are under the
+[MIT license](LICENSE). The server image and the Eject app are not part of it.
