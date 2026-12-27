@@ -12,6 +12,12 @@ The server never transcodes. It hands the original files to the app.
 On a NAS, follow its own guide: [Unraid](nas/unraid.md),
 [Synology](nas/synology.md) or [TrueNAS](nas/truenas.md).
 
+On a PC or a Mac there are apps [for Windows](#install-on-windows) and
+[for Mac](#install-on-a-mac).
+
+On Raspberry Pi OS, Debian or Ubuntu, you can also
+[install it without Docker](#install-without-docker).
+
 Anywhere else you need Docker on a machine that can read your media.
 
 1. Save this as `compose.yml`, and change `/path/to/media` to the folder that
@@ -43,6 +49,88 @@ Anywhere else you need Docker on a machine that can read your media.
 It doesn't matter that Radarr and Sonarr see your files under other paths:
 the server finds each file in `/media` by its folder and name. If some aren't
 found, the setup page says which.
+
+## Install without Docker
+
+On Raspberry Pi OS, Debian or Ubuntu, run:
+
+```sh
+curl -fsSL https://github.com/bonq/eject-server/releases/latest/download/install.sh | sudo sh
+```
+
+It installs a package that starts with the machine, and prints the address of
+the setup page. If you'd rather install the package yourself, get the `.deb`
+from [the latest release](https://github.com/bonq/eject-server/releases/latest):
+`arm64` for a Pi with a 64-bit system, `armhf` for one with a 32-bit system,
+and `amd64` for a PC.
+
+On the setup page you can pick folders in `/media`, `/mnt` and `/srv` from any
+device at home. If your media is somewhere else, set `MEDIA_ROOTS` in
+`/etc/default/eject-server`, such as `MEDIA_ROOTS=/media:/mnt:/srv:/data`, and
+run `sudo systemctl restart eject-server`.
+
+It runs as its own user, `eject-server`, which must be able to read your media.
+If it can't, run it as a user who can, such as yourself:
+
+```sh
+curl -fsSL https://github.com/bonq/eject-server/releases/latest/download/install.sh | sudo sh -s -- --user "$USER"
+```
+
+`sudo apt remove eject-server` removes the server and keeps your watch history.
+`sudo apt purge eject-server` deletes that too.
+
+## Install on Windows
+
+You need Windows 10 or 11 on a PC that can read your media.
+
+1. Download [EjectServerSetup.exe](https://github.com/bonq/eject-server/releases/latest/download/EjectServerSetup.exe)
+   and run it. The installer isn't signed yet, so Windows may say that it
+   protected your PC. Choose **More info**, then **Run anyway**.
+2. If the installer asks whether you're on your home network, choose **Yes**.
+   Otherwise Windows keeps your devices from reaching the server.
+3. The setup page opens. If Radarr and Sonarr run on the same PC, their API keys
+   are found by themselves. Otherwise paste them there, or choose the folders
+   that hold your movies and TV shows.
+
+Eject Server then sits by the clock, perhaps behind the **^** arrow, and starts
+when you sign in. Its menu opens the setup page, shows the log and quits the
+server.
+
+The server only runs while you're signed in. It keeps the PC awake while someone
+is watching, but it can't wake a sleeping PC, so set sleep to **Never** if you
+want it always on.
+
+If your devices can't find the server, look in the menu for a line about a
+public network, and set the network to **Private** in Windows.
+
+To update, run the new installer. Uninstalling keeps your watch history, in
+`%LOCALAPPDATA%\Eject Server`; delete that folder to remove it too.
+
+## Install on a Mac
+
+You need macOS 13 or later on a Mac that can read your media.
+
+1. Download [Eject-Server-Mac.dmg](https://github.com/bonq/eject-server/releases/latest/download/Eject-Server-Mac.dmg),
+   open it, and drag Eject Server to Applications. Then open it from there.
+2. Allow it to find devices on your local network when macOS asks. Otherwise your
+   devices can't find the server.
+3. The setup page opens. If Radarr and Sonarr run on the same Mac, their API keys
+   are found by themselves. Otherwise paste them there, or choose the folders
+   that hold your movies and TV shows. macOS asks before the server may read
+   some places, such as Downloads or an external drive.
+
+Eject Server then sits in the menu bar. Its menu opens the setup page, shows the
+log and quits the server. Choose **Open at Login** there to have it start by
+itself.
+
+The server only runs while you're logged in. It keeps the Mac awake while
+someone is watching, but it can't wake a sleeping Mac.
+
+If you said no when macOS asked, change it in System Settings under Privacy &
+Security: Local Network, or Files & Folders.
+
+To update, quit Eject Server and replace the app with the new one. Your watch
+history stays, in `~/Library/Application Support/Eject Server`.
 
 ## Folders
 
@@ -87,14 +175,15 @@ from outside, use a VPN such as Tailscale; don't open port 8484 to the internet.
 ## Settings
 
 Everything is set on the setup page. These variables are for people who
-prefer to keep it in the compose file:
+prefer to keep it in the compose file, or in `/etc/default/eject-server` without
+Docker:
 
 | Variable | Default | |
 | --- | --- | --- |
 | `RADARR_URL`, `SONARR_URL` | `http://localhost:7878`, `http://localhost:8989` | Where Radarr and Sonarr are |
 | `RADARR_API_KEY`, `SONARR_API_KEY` | | Their API keys |
 | `TMDB_KEY` | | Your own TMDB key, instead of one on the setup page |
-| `MEDIA_ROOTS` | `/media:/movies:/tv` | Folders the server may stream from, separated by `:` |
+| `MEDIA_ROOTS` | `/media:/movies:/tv` | Folders the server may stream from, separated by `:`, or by `;` on Windows |
 | `HOME_NETWORK` | the network the server is on | Devices here connect without a code, such as `192.168.1.0/24`; `off` asks every device for a code |
 | `ADVERTISE` | on with the host's network | `off` stops Bonjour, which lets the apps find the server |
 | `SERVER_NAME` | `Eject Server on` and the machine's name | The name the apps find the server by. Set it if two machines in one home have the same name |
@@ -119,6 +208,8 @@ server:
 
 `docker compose pull && docker compose up -d`. Watch history and devices are
 kept in the `eject-data` volume.
+
+Without Docker, run the install line again. Everything is kept.
 
 ## License
 
